@@ -1,0 +1,46 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 00:00:00 by elprocur          #+#    #+#             */
+/*   Updated: 2026/12/03 17:35:03 by elprocur         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+typedef struct s_stack
+{
+	int				value;
+	struct s_stack	*next;
+}	t_stack;
+
+t_stack	*stack_push(t_stack *stack, int value);
+void	stack_free(t_stack *stack);
+double	compute_disorder(t_stack *stack);
+int		parse_args(int argc, char **argv, t_stack **stack);
+char	**split_words(const char *str);
+void	free_words(char **words);
+int		parse_number(const char *str, int *value);
+
+void	sa(t_stack **a);
+void	sb(t_stack **b);
+void	ss(t_stack **a, t_stack **b);
+void	pa(t_stack **a, t_stack **b);
+void	pb(t_stack **a, t_stack **b);
+void	ra(t_stack **a);
+void	rb(t_stack **b);
+void	rr(t_stack **a, t_stack **b);
+void	rra(t_stack **a);
+void	rrb(t_stack **b);
+void	rrr(t_stack **a, t_stack **b);
+void	simple_sort(t_stack **a, t_stack **b);
+void	medium_sort(t_stack **a, t_stack **b);
+void	complex_sort(t_stack **a, t_stack **b);
+void	adaptive_sort(t_stack **a, t_stack **b);
+
+#endif
