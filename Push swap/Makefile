@@ -21,6 +21,7 @@ SRCS = main.c \
 	utils.c \
 	helpers.c \
 	bench.c \
+	bench_utils.c \
 	simple.c \
 	medium.c \
 	complex.c \

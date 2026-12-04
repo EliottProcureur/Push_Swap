@@ -27,7 +27,7 @@ static void	call_strategy(int strategy, int benchmark_enabled, t_stack **a, t_st
 		adaptive_sort(a, b);
 	if (benchmark_enabled)
 	{
-		//print bench infor to stderr
+		print_bench(&bench, disorder, name, complexity);
 		return ;
 	}
 }

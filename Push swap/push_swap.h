@@ -50,6 +50,12 @@ int	ft_strcmp(const char *s1, const char *s2);
 
 int	stack_size(t_stack *a);
 
+int		bench_total(t_bench *bench);
+void	put_counter_fd(char *label, int value, int fd);
+void	put_percent_fd(double ratio, int fd);
+void	print_bench(t_bench *bench, double disorder, char *strategy_name,
+			char *complexity);
+
 void	sa(t_stack **a, t_bench *bench);
 void	sb(t_stack **b, t_bench *bench);
 void	ss(t_stack **a, t_stack **b, t_bench *bench);
