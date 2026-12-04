@@ -43,4 +43,5 @@ void	medium_sort(t_stack **a, t_stack **b);
 void	complex_sort(t_stack **a, t_stack **b);
 void	adaptive_sort(t_stack **a, t_stack **b);
 
+void	selection_sort(t_stack **a, t_stack **b);
 #endif
