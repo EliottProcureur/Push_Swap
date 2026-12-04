@@ -38,7 +38,7 @@ void	rr(t_stack **a, t_stack **b);
 void	rra(t_stack **a);
 void	rrb(t_stack **b);
 void	rrr(t_stack **a, t_stack **b);
-void	simple_sort(t_stack **a, t_stack **b);
+void	simple_sort(t_stack **a);
 void	medium_sort(t_stack **a, t_stack **b);
 void	complex_sort(t_stack **a, t_stack **b);
 void	adaptive_sort(t_stack **a, t_stack **b);
