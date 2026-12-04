@@ -40,7 +40,7 @@ typedef struct s_bench {
 t_stack	*stack_push(t_stack *stack, int value);
 void	stack_free(t_stack *stack);
 double	compute_disorder(t_stack *stack);
-int		parse_args(int argc, char **argv, t_stack **stack);
+int		parse_args(int ac, char **av, int start, t_stack **stack);
 char	**split_words(const char *str);
 void	free_words(char **words);
 int		parse_number(const char *str, int *value);

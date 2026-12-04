@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <unistd.h>
 
 static int	has_duplicate(t_stack *stack, int value)
 {
@@ -51,21 +50,21 @@ static int	parse_arg(t_stack **stack, const char *arg)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_stack **stack)
+int	parse_args(int ac, char **av, int start, t_stack **stack)
 {
 	int	i;
 
-	i = argc - 1;
-	while (i > 0)
+	i = start;
+	while (i < ac)
 	{
-		if (!parse_arg(stack, argv[i]))
+		if (!parse_arg(stack, av[i]))
 		{
 			stack_free(*stack);
 			*stack = NULL;
 			write(2, "Error\n", 6);
 			return (0);
 		}
-		i--;
+		i++;
 	}
 	return (1);
 }
