@@ -3,40 +3,50 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
+LIBFT_DIR	= libft
+LIBFT		= $(LIBFT_DIR)/libft.a
+
+INCLUDES	= -I. -I$(LIBFT_DIR)
+
 SRCS = main.c \
-	adaptive.c \
-	complex.c \
-	complex_main.c \
-	disorder_calculator.c \
-	medium.c \
-	parsing_number.c \
-	parsing_words.c \
-	parsing.c \
 	push_operations.c \
 	reverse_operations.c \
 	rotate_operations.c \
-	simple.c \
-	simple_main.c \
-	bubble_sort.c \
-	bubble_main.c \
+	swap_operations.c \
+	parsing.c \
+	parsing_number.c \
+	parsing_word.c \
 	stack.c \
-	swap_operations.c
+	disorder.c \
+	utils.c \
+	helpers.c \
+	bench.c \
+	simple.c \
+	medium.c \
+	complex.c \
+	adaptive.c \
+	bubble_sort.c
 
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
