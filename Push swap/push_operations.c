@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-void	pa(t_stack **a, t_stack **b)
+static void	push_stack(t_stack **a, t_stack **b)
 {
 	t_stack	*node;
 
-	if (!a || !b || !*b)
+	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
 		return ;
 	node = *b;
 	*b = node->next;
@@ -24,7 +24,16 @@ void	pa(t_stack **a, t_stack **b)
 	*a = node;
 }
 
-void	pb(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
-	pa(b, a);
+	push_stack(a, b);
+	if (bench)
+		bench->pa++;
+}
+
+void	pb(t_stack **a, t_stack **b, t_bench *bench)
+{
+	push_stack(b, a);
+	if (bench)
+		bench->pb++;
 }

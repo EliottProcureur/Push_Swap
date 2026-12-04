@@ -12,27 +12,38 @@
 
 #include "push_swap.h"
 
-void	sa(t_stack **a)
+static void	swap_stack(t_stack **stack)
 {
 	t_stack	*first;
 	t_stack	*second;
 
-	if (!a || !*a || !(*a)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
-	first = *a;
+	first = *stack;
 	second = first->next;
 	first->next = second->next;
 	second->next = first;
-	*a = second;
+	*stack = second;
 }
 
-void	sb(t_stack **b)
+void	sa(t_stack **a, t_bench *bench)
 {
-	sa(b);
+	swap_stack(a);
+	if (bench)
+		bench->sa++;
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	sb(t_stack **b, t_bench *bench)
 {
-	sa(a);
-	sb(b);
+	swap_stack(b);
+	if (bench)
+		bench->sb++;
+}
+
+void	ss(t_stack **a, t_stack **b, t_bench *bench)
+{
+	swap_stack(a);
+	swap_stack(b);
+	if (bench)
+		bench->ss++;
 }

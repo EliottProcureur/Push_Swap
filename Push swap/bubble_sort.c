@@ -31,11 +31,11 @@ static void	bubble_pass(t_stack **a, int size)
 	while (i < size)
 	{
 		if ((*a)->value > (*a)->next->value)
-			sa(a);
-		ra(a);
+			sa(a, NULL);
+		ra(a, NULL);
 		i++;
 	}
-	ra(a);
+	ra(a, NULL);
 }
 
 void	bubble_sort(t_stack **a)

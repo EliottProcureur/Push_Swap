@@ -35,29 +35,32 @@ typedef struct s_bench {
 	int	rra;
 	int	rrb;
 	int	rrr;
+	double	disorder;
 }	t_bench;
 
 t_stack	*stack_push(t_stack *stack, int value);
 void	stack_free(t_stack *stack);
-double	compute_disorder(t_stack *stack);
+double	compute_disorder(t_stack *a);
 int		parse_args(int ac, char **av, int start, t_stack **stack);
 char	**split_words(const char *str);
 void	free_words(char **words);
 int		parse_number(const char *str, int *value);
 
+int	ft_strcmp(const char *s1, const char *s2);
+
 int	stack_size(t_stack *a);
 
-void	sa(t_stack **a);
-void	sb(t_stack **b);
-void	ss(t_stack **a, t_stack **b);
-void	pa(t_stack **a, t_stack **b);
-void	pb(t_stack **a, t_stack **b);
-void	ra(t_stack **a);
-void	rb(t_stack **b);
-void	rr(t_stack **a, t_stack **b);
-void	rra(t_stack **a);
-void	rrb(t_stack **b);
-void	rrr(t_stack **a, t_stack **b);
+void	sa(t_stack **a, t_bench *bench);
+void	sb(t_stack **b, t_bench *bench);
+void	ss(t_stack **a, t_stack **b, t_bench *bench);
+void	pa(t_stack **a, t_stack **b, t_bench *bench);
+void	pb(t_stack **a, t_stack **b, t_bench *bench);
+void	ra(t_stack **a, t_bench *bench);
+void	rb(t_stack **b, t_bench *bench);
+void	rr(t_stack **a, t_stack **b, t_bench *bench);
+void	rra(t_stack **a, t_bench *bench);
+void	rrb(t_stack **b, t_bench *bench);
+void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 
 // simple algo: Selection Sort
 void	simple_sort(t_stack **a, t_stack **b);

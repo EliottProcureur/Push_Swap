@@ -49,12 +49,12 @@ static void	bring_top(t_stack **a, int pos, int size)
 {
 	while (pos > 0 && pos <= size / 2)
 	{
-		ra(a);
+		ra(a, NULL);
 		pos--;
 	}
 	while (pos > size / 2 && pos < size)
 	{
-		rra(a);
+		rra(a, NULL);
 		pos++;
 	}
 }
@@ -67,8 +67,8 @@ void	simple_sort(t_stack **a, t_stack **b)
 	{
 		size = stack_size(*a);
 		bring_top(a, find_min_pos(*a), size);
-		pb(a, b);
+		pb(a, b, NULL);
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, NULL);
 }

@@ -76,26 +76,32 @@ static int	get_strategy(int ac, char **av)
 
 static int	has_benchmark_flag(int ac, char **av)
 {
-	while (av[1])
+	int	i;
+
+	i = 1;
+	while (i < ac)
 	{
-		if (ft_strcmp(av[1], "--bench") == 0)
+		if (ft_strcmp(av[i], "--bench") == 0)
 			return (1);
+		i++;
 	}
 	return (0);
 }
 
-int	main(int argc, char **argv)
+int	main(int ac, char **av)
 {
 	t_stack	*a;
 	t_stack	*b;
+	int		start;
 	int		strategy;
 	int		benchmark_enabled;
 
 	a = NULL;
 	b = NULL;
-	if (argc == 1)
+	start = 1;
+	if (ac == 1)
 		return (0);
-	if (!parse_args(argc, argv, &a))
+	if (!parse_args(ac, av, start, &a))
 		return (1);
 	strategy = get_strategy(ac, av);
 	if (strategy == -1)
@@ -105,7 +111,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	benchmark_enabled = has_benchmark_flag(ac, av);
-	call_strategy(strategy, benchmark_enabled, av[1], &a, &b);
+	call_strategy(strategy, benchmark_enabled, &a, &b);
 	stack_free(a);
 	stack_free(b);
 	return (0);

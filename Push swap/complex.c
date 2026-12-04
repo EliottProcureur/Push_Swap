@@ -73,13 +73,13 @@ static void	radix_pass(t_stack **a, t_stack **b, int size, int bit)
 	while (i < size)
 	{
 		if (((*a)->value >>bit) & 1)
-			ra(a);
+			ra(a, NULL);
 		else
-			pb(a, b);
+			pb(a, b, NULL);
 		i++;
 	}
 	while (*b)
-		pa(a, b);
+		pa(a, b, NULL);
 }
 
 void	complex_sort(t_stack **a, t_stack **b)

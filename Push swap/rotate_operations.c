@@ -13,29 +13,40 @@
 #include "push_swap.h"
 #include <stddef.h>
 
-void	ra(t_stack **a)
+static void	rotate_stack(t_stack **stack)
 {
 	t_stack	*first;
 	t_stack	*last;
 
-	if (!a || !*a || !(*a)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
-	first = *a;
-	*a = first->next;
-	last = *a;
+	first = *stack;
+	*stack = first->next;
+	last = *stack;
 	while (last->next)
 		last = last->next;
 	first->next = NULL;
 	last->next = first;
 }
 
-void	rb(t_stack **b)
+void	ra(t_stack **a, t_bench *bench)
 {
-	ra(b);
+	rotate_stack(a);
+	if (bench)
+		bench->ra++;
 }
 
-void	rr(t_stack **a, t_stack **b)
+void	rb(t_stack **b, t_bench *bench)
 {
-	ra(a);
-	rb(b);
+	rotate_stack(b);
+	if (bench)
+		bench->rb++;
+}
+
+void	rr(t_stack **a, t_stack **b, t_bench *bench)
+{
+	rotate_stack(a);
+	rotate_stack(b);
+	if (bench)
+		bench->rr++;
 }

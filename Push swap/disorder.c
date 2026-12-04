@@ -1,27 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   disorder_calculator.c                              :+:      :+:    :+:   */
+/*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: kabaldyg <kabaldyg@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 00:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/03 17:26:50 by elprocur         ###   ########.fr       */
+/*   Created: 2026/12/04 21:25:40 by kabaldyg          #+#    #+#             */
+/*   Updated: 2026/12/04 21:25:43 by kabaldyg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	compute_disorder(t_stack *stack)
+double	compute_disorder(t_stack *a)
 {
 	t_stack	*first;
 	t_stack	*second;
-	int		mistakes;
-	int		total_pairs;
+	long	mistakes;
+	long	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
-	first = stack;
+	first = a;
 	while (first)
 	{
 		second = first->next;
