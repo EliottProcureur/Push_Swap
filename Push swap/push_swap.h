@@ -22,6 +22,20 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
+typedef struct s_bench {
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	sb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}	t_bench;
+
 t_stack	*stack_push(t_stack *stack, int value);
 void	stack_free(t_stack *stack);
 double	compute_disorder(t_stack *stack);
@@ -41,6 +55,7 @@ void	rr(t_stack **a, t_stack **b);
 void	rra(t_stack **a);
 void	rrb(t_stack **b);
 void	rrr(t_stack **a, t_stack **b);
+
 // simple algo: Selection Sort
 void	simple_sort(t_stack **a, t_stack **b);
 void	medium_sort(t_stack **a, t_stack **b);

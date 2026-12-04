@@ -1,14 +1,18 @@
 #include "push_swap.h"
-#include <string.h>
+#include <string.h> // replace with libft
 
 static void	call_strategy(char *option, t_stack **a, t_stack **b)
 {
 	if (option && strcmp(option, "--simple") == 0)
 		simple_sort(a, b);
+	else if (option && strcmp(option, "--simple-bubble" == 0))
+		bubble_sort(a);
 	else if (option && strcmp(option, "--medium") == 0)
 		medium_sort(a, b);
 	else if (option && strcmp(option, "--complex") == 0)
 		complex_sort(a, b);
+	else if (option && strcmp(option, "--bench") == 0)
+		bench();
 	else
 		adaptive_sort(a, b);
 }

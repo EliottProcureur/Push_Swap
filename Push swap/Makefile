@@ -6,6 +6,7 @@ CFLAGS = -Wall -Wextra -Werror
 SRCS = main.c \
 	adaptive.c \
 	complex.c \
+	complex_main.c \
 	disorder_calculator.c \
 	medium.c \
 	parsing_number.c \
@@ -15,6 +16,9 @@ SRCS = main.c \
 	reverse_operations.c \
 	rotate_operations.c \
 	simple.c \
+	simple_main.c \
+	bubble_sort.c \
+	bubble_main.c \
 	stack.c \
 	swap_operations.c
 
