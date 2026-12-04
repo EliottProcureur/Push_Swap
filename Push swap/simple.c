@@ -12,6 +12,19 @@
 
 #include "push_swap.h"
 
+static int	stack_size(t_stack *a)
+{
+	int	size;
+
+	size = 0;
+	while (a)
+	{
+		size++;
+		a = a->next;
+	}
+	return (size);
+}
+
 static int	is_sorted(t_stack *a)
 {
 	while (a && a->next)
@@ -23,109 +36,52 @@ static int	is_sorted(t_stack *a)
 	return (1);
 }
 
-static int	stack_size(t_stack *a)
+static int	find_min_pos(t_stack *a)
 {
-	int	i;
+	int	pos;
+	int	min_pos;
+	int	min;
 
-	i = 0;
+	pos = 0;
+	min_pos = 0;
+	min = a->value;
 	while (a)
 	{
-		i++;
+		if (a->value < min)
+		{
+			min = a->value;
+			min_pos = pos;
+		}
 		a = a->next;
+		pos++;
 	}
-	return (i);
+	return (min_pos);
 }
 
-static void	bubble_pass(t_stack **a, int size)
+static void	bring_top(t_stack **a, int pos, int size)
 {
-	int	i;
-
-	i = 1;
-	while (i < size)
+	while (pos > 0 && pos <= size / 2)
 	{
-		if ((*a)->value > (*a)->next->value)
-			sa(a);
 		ra(a);
-		i++;
+		pos--;
 	}
-	ra(a);
+	while (pos > size / 2 && pos < size)
+	{
+		rra(a);
+		pos++;
+	}
 }
 
-void	simple_sort(t_stack **a)
+void	simple_sort(t_stack **a, t_stack **b)
 {
 	int	size;
 
-	size = stack_size(*a);
-	while (!is_sorted(*a))
-		bubble_pass(a, size);
-}
-
-/*
-#include <stdio.h>
-#include <stdlib.h>
-#include "push_swap.h"
-
-static t_stack	*build_stack(int ac, char **av)
-{
-	t_stack	*head;
-	t_stack	*node;
-	int		i;
-
-	head = NULL;
-	i = ac - 1;
-	while (i >= 1)
+	while (*a && !is_sorted(*a))
 	{
-		node = malloc(sizeof(t_stack));
-		if (!node)
-			return (NULL);
-		node->value = atoi(av[i]);
-		node->next = head;
-		head = node;
-		i--;
+		size = stack_size(*a);
+		bring_top(a, find_min_pos(*a), size);
+		pb(a, b);
 	}
-	return (head);
+	while (*b)
+		pa(a, b);
 }
-
-static void	print_stack(char *label, t_stack *a)
-{
-	fprintf(stderr, "%s:", label);
-	while (a)
-	{
-		fprintf(stderr, " %d", a->value);
-		a = a->next;
-	}
-	fprintf(stderr, "\n");
-}
-
-static int	check_sorted(t_stack *a)
-{
-	while (a && a->next)
-	{
-		if (a->value > a->next->value)
-			return (0);
-		a = a->next;
-	}
-	return (1);
-}
-
-int	main(int ac, char **av)
-{
-	t_stack	*a;
-	t_stack	*tmp;
-
-	a = build_stack(ac, av);
-	print_stack("before", a);
-	simple_sort(&a);
-	print_stack("after ", a);
-	if (check_sorted(a))
-		fprintf(stderr, "SORTED\n");
-	else
-		fprintf(stderr, "NOT SORTED\n");
-	while (a)
-	{
-		tmp = a->next;
-		free(a);
-		a = tmp;
-	}
-	return (0);
-}*/

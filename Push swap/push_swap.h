@@ -41,10 +41,17 @@ void	rr(t_stack **a, t_stack **b);
 void	rra(t_stack **a);
 void	rrb(t_stack **b);
 void	rrr(t_stack **a, t_stack **b);
-void	simple_sort(t_stack **a);
+// simple algo: Selection Sort
+void	simple_sort(t_stack **a, t_stack **b);
 void	medium_sort(t_stack **a, t_stack **b);
 void	complex_sort(t_stack **a, t_stack **b);
 void	adaptive_sort(t_stack **a, t_stack **b);
 
-void	selection_sort(t_stack **a, t_stack **b);
+/*
+ * Testing
+ * Bubble Sort (bubble_main.c)
+ * Selection Sort (simple_main.c)
+ * Radix sort (complex_main.c)
+*/
+void	bubble_sort(t_stack **a);
 #endif
