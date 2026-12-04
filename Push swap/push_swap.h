@@ -15,6 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include "libft.h"
 
 typedef struct s_stack
 {
@@ -27,7 +28,7 @@ typedef struct s_bench {
 	int	sb;
 	int	ss;
 	int	pa;
-	int	sb;
+	int	pb;
 	int	ra;
 	int	rb;
 	int	rr;
@@ -43,6 +44,8 @@ int		parse_args(int argc, char **argv, t_stack **stack);
 char	**split_words(const char *str);
 void	free_words(char **words);
 int		parse_number(const char *str, int *value);
+
+int	stack_size(t_stack *a);
 
 void	sa(t_stack **a);
 void	sb(t_stack **b);

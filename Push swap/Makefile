@@ -15,7 +15,7 @@ SRCS = main.c \
 	swap_operations.c \
 	parsing.c \
 	parsing_number.c \
-	parsing_word.c \
+	parsing_words.c \
 	stack.c \
 	disorder.c \
 	utils.c \
@@ -31,7 +31,7 @@ OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) $(LIBFT)
+$(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(LIBFT):

@@ -23,19 +23,6 @@ static int	is_sorted(t_stack *a)
 	return (1);
 }
 
-static int	stack_size(t_stack *a)
-{
-	int	i;
-
-	i = 0;
-	while (a)
-	{
-		i++;
-		a = a->next;
-	}
-	return (i);
-}
-
 static void	bubble_pass(t_stack **a, int size)
 {
 	int	i;
