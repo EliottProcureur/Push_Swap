@@ -6,7 +6,15 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/03 17:38:20 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/04 09:17:27 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	complex_sort(t_stack **a, t_stack **b)
+{
+	(void)a;
+	(void)b;
+}
 

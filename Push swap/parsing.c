@@ -6,39 +6,12 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/03 17:24:05 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/04 08:51:54 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <unistd.h>
-
-static int	is_space(char c)
-{
-	return (c == ' ' || c == '\t' || c == '\n'
-		|| c == '\r' || c == '\v' || c == '\f');
-}
-
-static int	count_words(const char *str)
-{
-	int	count;
-	int	inside;
-
-	count = 0;
-	inside = 0;
-	while (*str)
-	{
-		if (is_space(*str))
-			inside = 0;
-		else if (!inside)
-		{
-			inside = 1;
-			count++;
-		}
-		str++;
-	}
-	return (count);
-}
 
 static int	has_duplicate(t_stack *stack, int value)
 {
@@ -57,12 +30,12 @@ static int	parse_arg(t_stack **stack, const char *arg)
 	int		value;
 	int		count;
 
-	count = count_words(arg);
-	if (count == 0)
-		return (0);
 	words = split_words(arg);
 	if (!words)
 		return (0);
+	count = 0;
+	while (words[count])
+		count++;
 	while (count > 0)
 	{
 		count--;
@@ -87,6 +60,8 @@ int	parse_args(int argc, char **argv, t_stack **stack)
 	{
 		if (!parse_arg(stack, argv[i]))
 		{
+			stack_free(*stack);
+			*stack = NULL;
 			write(2, "Error\n", 6);
 			return (0);
 		}
