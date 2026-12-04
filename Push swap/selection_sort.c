@@ -14,15 +14,15 @@
 
 static int	stack_size(t_stack *a)
 {
-	int	i;
+	int	size;
 
-	i = 0;
+	size = 0;
 	while (a)
 	{
-		i++;
+		size++;
 		a = a->next;
 	}
-	return (i);
+	return (size);
 }
 
 static int	is_sorted(t_stack *a)
