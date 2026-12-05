@@ -66,17 +66,17 @@ void	run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
 {
 	if (strategy == STRAT_SIMPLE)
 	{
-		set_label(bench, "simple", "O(n^2)");
+		set_label(bench, "Simple", "O(n^2)");
 		simple_sort(a, b, bench);
 	}
 	else if (strategy == STRAT_MEDIUM)
 	{
-		set_label(bench, "medium", "O(n√n)");
+		set_label(bench, "Medium", "O(n√n)");
 		medium_sort(a, b, bench);
 	}
 	else if (strategy == STRAT_COMPLEX)
 	{
-		set_label(bench, "complex", "O(n log n)");
+		set_label(bench, "Complex", "O(n log n)");
 		complex_sort(a, b, bench);
 	}
 	else
