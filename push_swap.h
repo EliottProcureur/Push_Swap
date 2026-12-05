@@ -61,7 +61,7 @@ void        run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
                 t_bench *bench);
 
 t_stack	*stack_push(t_stack *stack, int value);
-void	stack_free(t_stack *stack);
+void	free_stack(t_stack *stack);
 double	compute_disorder(t_stack *a);
 int		parse_args(int ac, char **av, int start, t_stack **stack);
 char	**split_words(const char *str);

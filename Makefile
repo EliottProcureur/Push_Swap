@@ -21,6 +21,7 @@ SRCS = main.c \
 	stack_utils.c \
 	bench.c \
 	bench_utils.c \
+	strategy.c \
 	simple.c \
 	medium.c \
 	complex.c \
@@ -36,7 +37,7 @@ $(NAME): $(LIBFT) $(OBJS)
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-%.o: %.c
+%.o: %.c push_swap.h
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:

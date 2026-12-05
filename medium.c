@@ -14,5 +14,7 @@
 
 void	medium_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	return ;
+	(void)a;
+	(void)b;
+	(void)bench;
 }

@@ -45,16 +45,16 @@ static int	find_min_pos(t_stack *a)
 	return (min_pos);
 }
 
-static void	bring_top(t_stack **a, int pos, int size)
+static void	bring_top(t_stack **a, int pos, int size, t_bench *bench)
 {
 	while (pos > 0 && pos <= size / 2)
 	{
-		ra(a, NULL);
+		ra(a, bench);
 		pos--;
 	}
 	while (pos > size / 2 && pos < size)
 	{
-		rra(a, NULL);
+		rra(a, bench);
 		pos++;
 	}
 }
@@ -66,9 +66,9 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 	while (*a && !is_sorted(*a))
 	{
 		size = stack_size(*a);
-		bring_top(a, find_min_pos(*a), size);
-		pb(a, b, NULL);
+		bring_top(a, find_min_pos(*a), size, bench);
+		pb(a, b, bench);
 	}
 	while (*b)
-		pa(a, b, NULL);
+		pa(a, b, bench);
 }

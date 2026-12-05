@@ -28,9 +28,15 @@ int	main(int ac, char **av)
 		return (0);
 	strategy = get_strategy(ac, av, &bench_enabled);
 	if (strategy == STRAT_ERROR)
-		return (ft_putstr_fd("Error\n", 2));
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
 	if (!parse_args(ac, av, 1, &a))
-		return (ft_putstr_fd("Error\n", 2));
+	{
+		ft_putstr_fd("Error\n", 2);
+		return (1);
+	}
 	if (!a)
 		return (0);
 	bench.disorder = compute_disorder(a);

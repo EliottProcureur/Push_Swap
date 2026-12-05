@@ -28,7 +28,7 @@ void	put_percent_fd(double ratio, int fd)
 	ft_putnbr_fd(x / 100, fd);
 	ft_putchar_fd('.', fd);
 	if ((x % 100) < 10)
-	ft_putchar_fd('0', fd);
+		ft_putchar_fd('0', fd);
 	ft_putnbr_fd(x % 100, fd);
 	ft_putchar_fd('%', fd);
 }
@@ -36,7 +36,6 @@ void	put_percent_fd(double ratio, int fd)
 void	put_counter_fd(char *label, int value, int fd)
 {
 	ft_putstr_fd(label, fd);
-	ft_putstr_fd(": ", fd);
 	ft_putnbr_fd(value, fd);
 	ft_putchar_fd('\n', fd);
 }

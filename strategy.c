@@ -71,8 +71,8 @@ void	run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
 	}
 	else if (strategy == STRAT_MEDIUM)
 	{
-		set_label(bench, "medium", "O(n√n)")
-			medium_sort(a, b, bench);
+		set_label(bench, "medium", "O(n√n)");
+		medium_sort(a, b, bench);
 	}
 	else if (strategy == STRAT_COMPLEX)
 	{

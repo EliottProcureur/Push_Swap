@@ -65,21 +65,23 @@ static int	max_bits(int size)
 	return (bits);
 }
 
-static void	radix_pass(t_stack **a, t_stack **b, int size, int bit)
+static void	radix_pass(t_stack **a, t_stack **b, int bit, t_bench *bench)
 {
+	int	size;
 	int	i;
 
+	size = stack_size(*a);
 	i = 0;
 	while (i < size)
 	{
-		if (((*a)->value >>bit) & 1)
-			ra(a, NULL);
+		if (((*a)->value >> bit) & 1)
+			ra(a, bench);
 		else
-			pb(a, b, NULL);
+			pb(a, b, bench);
 		i++;
 	}
 	while (*b)
-		pa(a, b, NULL);
+		pa(a, b, bench);
 }
 
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
@@ -95,7 +97,7 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	bit = 0;
 	while (bit < bits)
 	{
-		radix_pass(a, b, size, bit);
+		radix_pass(a, b, bit, bench);
 		bit++;
 	}
 }

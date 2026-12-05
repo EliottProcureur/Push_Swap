@@ -14,6 +14,8 @@
 
 static void	print_header(t_bench *bench)
 {
+	if (bench->name == NULL)
+		return ;
 	ft_putstr_fd("[bench] disorder: ", 2);
 	put_percent_fd(bench->disorder, 2);
 	ft_putchar_fd('\n', 2);
@@ -26,27 +28,27 @@ static void	print_header(t_bench *bench)
 
 static void	print_sw_and_pu(t_bench *bench)
 {
-	put_counter("sa", bench->sa, 2);
-	put_counter("sb", bench->sb, 2);
-	put_counter("ss", bench->ss, 2);
-	put_counter("pa", bench->pa, 2);
-	put_counter("pb", bench->pb, 2);
+	put_counter_fd("sa", bench->sa, 2);
+	put_counter_fd("sb", bench->sb, 2);
+	put_counter_fd("ss", bench->ss, 2);
+	put_counter_fd("pa", bench->pa, 2);
+	put_counter_fd("pb", bench->pb, 2);
 }
 
 static void	print_rot(t_bench *bench)
 {
-	put_counter("ra", bench->ra, 2);
-	put_counter("rb", bench->rb, 2);
-	put_counter("rr", bench->rr, 2);
-	put_counter("rra", bench->rra, 2);
-	put_counter("rrb", bench->rrb, 2);
-	put_counter("rrr", bench->rrr, 2);
+	put_counter_fd("ra", bench->ra, 2);
+	put_counter_fd("rb", bench->rb, 2);
+	put_counter_fd("rr", bench->rr, 2);
+	put_counter_fd("rra", bench->rra, 2);
+	put_counter_fd("rrb", bench->rrb, 2);
+	put_counter_fd("rrr", bench->rrr, 2);
 }
 
 void	print_bench(t_bench *bench)
 {
-	print_header(bench->disorder, bench->name, bench->complexity);
-	put_counter("total_ops", bench_total(bench), 2);
+	print_header(bench);
+	put_counter_fd("[bench] total_ops: ", bench_total(bench), 2);
 	print_sw_and_pu(bench);
 	print_rot(bench);
 }
