@@ -54,17 +54,16 @@ int	parse_args(int ac, char **av, int start, t_stack **stack)
 {
 	int	i;
 
-	i = start;
-	while (i < ac)
+	i = ac - 1;
+	while (i >= start)
 	{
-		if (!parse_arg(stack, av[i]))
+		if (flag_strategy(av[i]) == NOT_FLAG && !parse_arg(stack, av[i]))
 		{
 			free_stack(*stack);
 			*stack = NULL;
-			write(2, "Error\n", 6);
 			return (0);
 		}
-		i++;
+		i--;
 	}
 	return (1);
 }

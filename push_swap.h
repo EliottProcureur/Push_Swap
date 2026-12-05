@@ -36,8 +36,29 @@ typedef struct s_bench
 	int	rra;
 	int	rrb;
 	int	rrr;
+	char	*name;
+	char	*complexity;
 	double	disorder;
 }	t_bench;
+
+typedef enum e_strategy
+{
+	STRAT_ERROR = -1,
+	STRAT_ADAPTIVE,
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX,
+	STRAT_UNSET,
+	FLAG_BENCH,
+	NOT_FLAG
+}	t_strategy;
+
+// strategy.c
+t_strategy  flag_strategy(char *arg);
+t_strategy  get_strategy(int ac, char **av, int *bench_on);
+void        set_label(t_bench *bench, char *name, char *complexity);
+void        run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
+                t_bench *bench);
 
 t_stack	*stack_push(t_stack *stack, int value);
 void	stack_free(t_stack *stack);

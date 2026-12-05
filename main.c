@@ -12,7 +12,37 @@
 
 #include "push_swap.h"
 
-static void	call_strategy(int strategy, int benchmark_enabled, t_stack **a, t_stack **b)
+int	main(int ac, char **av)
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_bench		bench;
+	t_strategy	strategy;
+	int			bench_enabled;
+
+	a = NULL;
+	b = NULL;
+	bench_enabled = 0;
+	ft_bzero(&bench, sizeof(t_bench));
+	if (ac == 1)
+		return (0);
+	strategy = get_strategy(ac, av, &bench_enabled);
+	if (strategy == STRAT_ERROR)
+		return (ft_putstr_fd("Error\n", 2));
+	if (!parse_args(ac, av, 1, &a))
+		return (ft_putstr_fd("Error\n", 2));
+	if (!a)
+		return (0);
+	bench.disorder = compute_disorder(a);
+	run_strategy(strategy, &a, &b, &bench);
+	if (bench_enabled)
+		print_bench(&bench);
+	free_stack(a);
+	free_stack(b);
+	return (0);
+}
+
+/*static void	call_strategy(int strategy, int benchmark_enabled, t_stack **a, t_stack **b)
 {
 	if (strategy == 1)
 		simple_sort(a, b);
@@ -71,9 +101,9 @@ static int	get_strategy(int ac, char **av)
 		i++;
 	}
 	return (strategy);
-}
+}*/
 
-static int	has_benchmark_flag(int ac, char **av)
+/*static int	has_benchmark_flag(int ac, char **av)
 {
 	int	i;
 
@@ -114,4 +144,4 @@ int	main(int ac, char **av)
 	free_stack(a);
 	free_stack(b);
 	return (0);
-}
+}*/
