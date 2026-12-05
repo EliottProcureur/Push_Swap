@@ -82,7 +82,7 @@ static void	radix_pass(t_stack **a, t_stack **b, int size, int bit)
 		pa(a, b, NULL);
 }
 
-void	complex_sort(t_stack **a, t_stack **b)
+void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 	int	bits;

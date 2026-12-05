@@ -24,8 +24,7 @@ SRCS = main.c \
 	simple.c \
 	medium.c \
 	complex.c \
-	adaptive.c \
-	bubble_sort.c
+	adaptive.c
 
 OBJS = $(SRCS:.c=.o)
 

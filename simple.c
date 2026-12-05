@@ -59,7 +59,7 @@ static void	bring_top(t_stack **a, int pos, int size)
 	}
 }
 
-void	simple_sort(t_stack **a, t_stack **b)
+void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 

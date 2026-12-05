@@ -75,8 +75,7 @@ int		stack_size(t_stack *a);
 int		bench_total(t_bench *bench);
 void	put_counter_fd(char *label, int value, int fd);
 void	put_percent_fd(double ratio, int fd);
-void	print_bench(t_bench *bench, double disorder, char *strategy_name,
-			char *complexity);
+void	print_bench(t_bench *bench);
 
 void	sa(t_stack **a, t_bench *bench);
 void	sb(t_stack **b, t_bench *bench);
@@ -91,10 +90,10 @@ void	rrb(t_stack **b, t_bench *bench);
 void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 
 // simple algo: Selection Sort
-void	simple_sort(t_stack **a, t_stack **b);
-void	medium_sort(t_stack **a, t_stack **b);
-void	complex_sort(t_stack **a, t_stack **b);
-void	adaptive_sort(t_stack **a, t_stack **b);
+void	simple_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	medium_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 
 /*
  * Testing

@@ -12,15 +12,15 @@
 
 #include "push_swap.h"
 
-static void	print_header(double disorder, char *name, char *complexity)
+static void	print_header(t_bench *bench)
 {
 	ft_putstr_fd("[bench] disorder: ", 2);
-	put_percent_fd(disorder, 2);
+	put_percent_fd(bench->disorder, 2);
 	ft_putchar_fd('\n', 2);
 	ft_putstr_fd("[bench] strategy: ", 2);
-	ft_putstr_fd(name, 2);
+	ft_putstr_fd(bench->name, 2);
 	ft_putstr_fd(" / ", 2);
-	ft_putstr_fd(complexity, 2);
+	ft_putstr_fd(bench->complexity, 2);
 	ft_putchar_fd('\n', 2);
 }
 
@@ -43,10 +43,9 @@ static void	print_rot(t_bench *bench)
 	put_counter("rrr", bench->rrr, 2);
 }
 
-void	print_bench(t_bench *bench, double disorder, char *strategy_name,
-		char *complexity)
+void	print_bench(t_bench *bench)
 {
-	print_header(disorder, name, complexity);
+	print_header(bench->disorder, bench->name, bench->complexity);
 	put_counter("total_ops", bench_total(bench), 2);
 	print_sw_and_pu(bench);
 	print_rot(bench);
