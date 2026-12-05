@@ -15,7 +15,7 @@
 static void	print_header(double disorder, char *name, char *complexity)
 {
 	ft_putstr_fd("[bench] disorder: ", 2);
-	put_percent(disorder, 2);
+	put_percent_fd(disorder, 2);
 	ft_putchar_fd('\n', 2);
 	ft_putstr_fd("[bench] strategy: ", 2);
 	ft_putstr_fd(name, 2);

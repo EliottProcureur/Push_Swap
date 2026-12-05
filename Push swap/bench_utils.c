@@ -20,7 +20,7 @@ int	bench_total(t_bench *bench)
 		+ bench->rra + bench->rrb + bench->rrr);
 }
 
-void	put_percent_fd(int ratio, fd)
+void	put_percent_fd(double ratio, int fd)
 {
 	int	x;
 
@@ -28,7 +28,7 @@ void	put_percent_fd(int ratio, fd)
 	ft_putnbr_fd(x / 100, fd);
 	ft_putchar_fd('.', fd);
 	if ((x % 100) < 10)
-		ft_putchar_fd('0', fd);
+	ft_putchar_fd('0', fd);
 	ft_putnbr_fd(x % 100, fd);
 	ft_putchar_fd('%', fd);
 }
