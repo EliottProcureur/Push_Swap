@@ -1,30 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_operations.c                                  :+:      :+:    :+:   */
+/*   complex.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:30:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/03 17:25:29 by elprocur         ###   ########.fr       */
+/*   Created: 2026/12/03 18:00:00 by elprocur          #+#    #+#             */
+/*   Updated: 2026/12/05 02:01:31 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_stack **a, t_stack **b)
+void	complex_sort(t_stack **a, t_stack **b, int *actions)
 {
-	t_stack	*node;
-
-	if (!a || !b || !*b)
-		return ;
-	node = *b;
-	*b = node->next;
-	node->next = *a;
-	*a = node;
+	(void)a;
+	(void)b;
+	(void)actions;
 }
 
-void	pb(t_stack **a, t_stack **b)
-{
-	pa(b, a);
-}

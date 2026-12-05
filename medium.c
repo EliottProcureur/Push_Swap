@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/04 10:51:04 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/05 02:02:47 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
-#include <unistd.h>
+#include <stdio.h>
 
 static int	stack_size(t_stack *stack)
 {
@@ -35,15 +35,6 @@ static int	integer_sqrt(int value)
 	while ((root + 1) * (root + 1) <= value)
 		root++;
 	return (root);
-}
-
-static void	print_operation(const char *operation)
-{
-	if (operation[2] == '\0')
-		write(1, operation, 2);
-	else
-		write(1, operation, 3);
-	write(1, "\n", 1);
 }
 
 static int	find_min(t_stack *stack)
@@ -98,11 +89,13 @@ static int	stack_has_value_in_range(t_stack *stack, int low, int high)
 	return (0);
 }
 
-static void	push_bucket(t_stack **a, t_stack **b, int low, int high)
+static void	push_bucket(t_stack **a, t_stack **b, int low, int high,
+				int *actions)
 {
 	int	size;
 	int	checked;
 
+	(void)actions;
 	size = stack_size(*a);
 	checked = 0;
 	while (stack_has_value_in_range(*a, low, high)
@@ -110,20 +103,18 @@ static void	push_bucket(t_stack **a, t_stack **b, int low, int high)
 	{
 		if ((*a)->value >= low && (*a)->value <= high)
 		{
-			pb(a, b);
-			print_operation("pb");
+			pb(a, b, actions);
 			checked = 0;
 		}
 		else
 		{
-			ra(a);
-			print_operation("ra");
+			ra(a, actions);
 			checked++;
 		}
 	}
 }
 
-static void	drain_bucket(t_stack **a, t_stack **b)
+static void	drain_bucket(t_stack **a, t_stack **b, int *actions)
 {
 	int	maximum;
 	int	position;
@@ -137,26 +128,19 @@ static void	drain_bucket(t_stack **a, t_stack **b)
 		if (position <= size / 2)
 		{
 			while (position-- > 0)
-			{
-				rb(b);
-				print_operation("rb");
-			}
+				rb(b, actions);
 		}
 		else
 		{
 			position = size - position;
 			while (position-- > 0)
-			{
-				rrb(b);
-				print_operation("rrb");
-			}
+				rrb(b, actions);
 		}
-		pa(a, b);
-		print_operation("pa");
+		pa(a, b, actions);
 	}
 }
 
-void	medium_sort(t_stack **a, t_stack **b)
+void	medium_sort(t_stack **a, t_stack **b, int *actions)
 {
 	int	minimum;
 	int	maximum;
@@ -167,7 +151,7 @@ void	medium_sort(t_stack **a, t_stack **b)
 	int	high;
 
 	if (!a || !*a || !(*a)->next)
-		return;
+		return ;
 	minimum = find_min(*a);
 	maximum = find_max(*a);
 	bucket_count = integer_sqrt(stack_size(*a));
@@ -181,9 +165,9 @@ void	medium_sort(t_stack **a, t_stack **b)
 		high = low + bucket_size - 1;
 		if (bucket == bucket_count - 1)
 			high = maximum;
-		push_bucket(a, b, low, high);
+		push_bucket(a, b, low, high, actions);
 		bucket--;
 	}
-	drain_bucket(a, b);
+	drain_bucket(a, b, actions);
 }
 

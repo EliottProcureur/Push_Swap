@@ -3,18 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/04 09:17:27 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/05 02:01:31 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	simple_sort(t_stack **a, t_stack **b)
+void	simple_sort(t_stack **a, t_stack **b, int *actions)
 {
 	(void)a;
 	(void)b;
+	(void)actions;
 }
 

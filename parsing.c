@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/04 08:51:54 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/05 02:36:56 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,13 +51,18 @@ static int	parse_arg(t_stack **stack, const char *arg)
 	return (1);
 }
 
-int	parse_args(int argc, char **argv, t_stack **stack)
+int	parse_args(int argc, char **argv, t_stack **stack, int start)
 {
 	int	i;
 
 	i = argc - 1;
-	while (i > 0)
+	while (i >= start)
 	{
+		if (is_option(argv[i]))
+		{
+			i--;
+			continue;
+		}
 		if (!parse_arg(stack, argv[i]))
 		{
 			stack_free(*stack);

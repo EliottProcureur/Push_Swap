@@ -2,10 +2,10 @@ NAME = push_swap
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
+RM = rm -f
 
 SRCS = main.c \
-	adaptive.c \
-	complex.c \
+	flags.c \
 	disorder_calculator.c \
 	medium.c \
 	parsing_number.c \
@@ -14,7 +14,6 @@ SRCS = main.c \
 	push_operations.c \
 	reverse_operations.c \
 	rotate_operations.c \
-	simple.c \
 	stack.c \
 	swap_operations.c
 
@@ -29,10 +28,10 @@ $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
 
