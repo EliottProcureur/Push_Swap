@@ -26,27 +26,21 @@ static void	swap_stack(t_stack **stack)
 	*stack = second;
 }
 
-void	sa(t_stack **a, t_bench *bench)
+void	sa(t_state *s)
 {
-	swap_stack(a);
-	if (bench)
-		bench->sa++;
-	ft_putstr_fd("sa\n", 1);
+	swap_stack(&s->a);
+	record_op(s, OP_SA);
 }
 
-void	sb(t_stack **b, t_bench *bench)
+void	sb(t_state *s)
 {
-	swap_stack(b);
-	if (bench)
-		bench->sb++;
-	ft_putstr_fd("sb\n", 1);
+	swap_stack(&s->b);
+	record_op(s, OP_SB);
 }
 
-void	ss(t_stack **a, t_stack **b, t_bench *bench)
+void	ss(t_state *s)
 {
-	swap_stack(a);
-	swap_stack(b);
-	if (bench)
-		bench->ss++;
-	ft_putstr_fd("ss\n", 1);
+	swap_stack(&s->a);
+	swap_stack(&s->b);
+	record_op(s, OP_SS);
 }

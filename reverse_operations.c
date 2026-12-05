@@ -32,27 +32,21 @@ static void	reverse_rotate_stack(t_stack **stack)
 	*stack = last;
 }
 
-void	rra(t_stack **a, t_bench *bench)
+void	rra(t_state *s)
 {
-	reverse_rotate_stack(a);
-	if (bench)
-		bench->rra++;
-	ft_putstr_fd("rra\n", 1);
+	reverse_rotate_stack(&s->a);
+	record_op(s, OP_RRA);
 }
 
-void	rrb(t_stack **b, t_bench *bench)
+void	rrb(t_state *s)
 {
-	reverse_rotate_stack(b);
-	if (bench)
-		bench->rrb++;
-	ft_putstr_fd("rrb\n", 1);
+	reverse_rotate_stack(&s->b);
+	record_op(s, OP_RRB);
 }
 
-void	rrr(t_stack **a, t_stack **b, t_bench *bench)
+void	rrr(t_state *s)
 {
-	reverse_rotate_stack(a);
-	reverse_rotate_stack(b);
-	if (bench)
-		bench->rrr++;
-	ft_putstr_fd("rrr\n", 1);
+	reverse_rotate_stack(&s->a);
+	reverse_rotate_stack(&s->b);
+	record_op(s, OP_RRR);
 }

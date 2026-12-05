@@ -25,37 +25,55 @@ typedef struct s_stack
 	struct s_stack	*next;
 }	t_stack;
 
-typedef struct s_bench
+typedef enum e_op
 {
-	int		sa;
-	int		sb;
-	int		ss;
-	int		pa;
-	int		pb;
-	int		ra;
-	int		rb;
-	int		rr;
-	int		rra;
-	int		rrb;
-	int		rrr;
-	char	*name;
-	char	*complexity;
-	double	disorder;
-}	t_bench;
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
 
 typedef enum e_strategy
 {
-	STRAT_ERROR = -1,
 	STRAT_ADAPTIVE,
 	STRAT_SIMPLE,
 	STRAT_MEDIUM,
-	STRAT_COMPLEX,
-	STRAT_UNSET,
-	FLAG_BENCH,
-	NOT_FLAG
+	STRAT_COMPLEX
 }	t_strategy;
 
-// strategy.c
+typedef enum e_argkind
+{
+	ARG_NUMBER,
+	ARG_STRATEGY,
+	ARG_BENCH,
+	ARG_INVALID
+}	t_argkind;
+
+typedef struct s_bench
+{
+	int			count[OP_COUNT];
+	const char	*name;
+	const char	*complexity;
+	double		disorder;
+}	t_bench;
+
+typedef struct s_state
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_bench		bench;
+	t_strategy	strategy;
+	int			bench_enabled;
+}	t_state;
+
 t_strategy	flag_strategy(char *arg);
 t_strategy	get_strategy(int ac, char **av, int *bench_on);
 void		set_label(t_bench *bench, char *name, char *complexity);
@@ -81,29 +99,23 @@ void		put_counter_fd(char *label, int value, int fd);
 void		put_percent_fd(double ratio, int fd);
 void		print_bench(t_bench *bench);
 
-void		sa(t_stack **a, t_bench *bench);
-void		sb(t_stack **b, t_bench *bench);
-void		ss(t_stack **a, t_stack **b, t_bench *bench);
-void		pa(t_stack **a, t_stack **b, t_bench *bench);
-void		pb(t_stack **a, t_stack **b, t_bench *bench);
-void		ra(t_stack **a, t_bench *bench);
-void		rb(t_stack **b, t_bench *bench);
-void		rr(t_stack **a, t_stack **b, t_bench *bench);
-void		rra(t_stack **a, t_bench *bench);
-void		rrb(t_stack **b, t_bench *bench);
-void		rrr(t_stack **a, t_stack **b, t_bench *bench);
+void		record_op(t_state *s, t_op op);
 
-// simple algo: Selection Sort
+void		sa(t_state *s);
+void		sb(t_state *s);
+void		ss(t_state *s);
+void		pa(t_state *s);
+void		pb(t_state *s);
+void		ra(t_state *s);
+void		rb(t_state *s);
+void		rr(t_state *s);
+void		rra(t_state *s);
+void		rrb(t_state *s);
+void		rrr(t_state *s);
+
 void		simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		medium_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 
-/*
- * Testing
- * Bubble Sort (bubble_main.c)
- * Selection Sort (simple_main.c)
- * Radix sort (complex_main.c)
-*/
-void		bubble_sort(t_stack **a);
 #endif

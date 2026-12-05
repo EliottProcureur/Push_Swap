@@ -24,18 +24,18 @@ static void	push_stack(t_stack **dst, t_stack **src)
 	*dst = node;
 }
 
-void	pa(t_stack **a, t_stack **b, t_bench *bench)
+void	pa(t_state *s)
 {
-	push_stack(a, b);
-	if (bench)
-		bench->pa++;
-	ft_putstr_fd("pa\n", 1);
+	if (!s->b)
+		return ;
+	push_stack(&s->a, &s->b);
+	record_op(s, OP_PA);
 }
 
-void	pb(t_stack **a, t_stack **b, t_bench *bench)
+void	pb(t_state *s)
 {
-	push_stack(b, a);
-	if (bench)
-		bench->pb++;
-	ft_putstr_fd("pb\n", 1);
+	if (!s->a)
+		return ;
+	push_stack(&s->b, &s->a);
+	record_op(s, OP_PB);
 }
