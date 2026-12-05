@@ -72,6 +72,7 @@ int			ft_strcmp(const char *s1, const char *s2);
 
 int			stack_size(t_stack *a);
 int			is_sorted(t_stack *a);
+int			normalize(t_stack *a, int size);
 
 int			bench_total(t_bench *bench);
 void		put_counter_fd(char *label, int value, int fd);

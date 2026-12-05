@@ -26,7 +26,7 @@ static int	rank_of(t_stack *a, int value)
 	return (rank);
 }
 
-static int	normalize(t_stack *a, int size)
+int	normalize(t_stack *a, int size)
 {
 	t_stack	*node;
 	int		*ranks;
