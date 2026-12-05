@@ -31,6 +31,7 @@ void	sa(t_stack **a, t_bench *bench)
 	swap_stack(a);
 	if (bench)
 		bench->sa++;
+	ft_putstr_fd("sa\n", 1);
 }
 
 void	sb(t_stack **b, t_bench *bench)
@@ -38,6 +39,7 @@ void	sb(t_stack **b, t_bench *bench)
 	swap_stack(b);
 	if (bench)
 		bench->sb++;
+	ft_putstr_fd("sb\n", 1);
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
@@ -46,4 +48,5 @@ void	ss(t_stack **a, t_stack **b, t_bench *bench)
 	swap_stack(b);
 	if (bench)
 		bench->ss++;
+	ft_putstr_fd("ss\n", 1);
 }
