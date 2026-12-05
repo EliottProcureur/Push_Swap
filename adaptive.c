@@ -16,17 +16,17 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (bench->disorder < 0.2)
 	{
-		set_label(bench, "adaptive", "O(n^2)");
+		set_label(bench, "Adaptive", "O(n^2)");
 		simple_sort(a, b, bench);
 	}
 	else if (bench->disorder < 0.5)
 	{
-		set_label(bench, "adaptive", "O(n√n)");
+		set_label(bench, "Adaptive", "O(n√n)");
 		medium_sort(a, b, bench);
 	}
 	else
 	{
-		set_label(bench, "adaptive", "O(n log n)");
+		set_label(bench, "Adaptive", "O(n log n)");
 		complex_sort(a, b, bench);
 	}
 }
