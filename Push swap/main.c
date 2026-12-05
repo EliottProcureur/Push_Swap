@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <string.h> // replace with libft
 
 static void	call_strategy(int strategy, int benchmark_enabled, t_stack **a, t_stack **b)
 {
