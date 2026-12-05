@@ -52,7 +52,7 @@ static int	get_strategy(int ac, char **av)
 			strategy = 2;
 		else if (ft_strcmp(av[i], "--complex") == 0)
 			strategy = 3;
-		else if (ft_strcmp(av[i], "--adaptative") == 0)
+		else if (ft_strcmp(av[i], "--adaptive") == 0)
 			new_strategy = 0;
 		else if (ft_strcmp(av[i], "--bench") == 0)
 		{
@@ -106,12 +106,12 @@ int	main(int ac, char **av)
 	if (strategy == -1)
 	{
 		write(2, "Error\n", 6);
-		stack_free(a);
+		free_stack(a);
 		return (1);
 	}
 	benchmark_enabled = has_benchmark_flag(ac, av);
 	call_strategy(strategy, benchmark_enabled, &a, &b);
-	stack_free(a);
-	stack_free(b);
+	free_stack(a);
+	free_stack(b);
 	return (0);
 }

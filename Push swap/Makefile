@@ -18,8 +18,7 @@ SRCS = main.c \
 	parsing_words.c \
 	stack.c \
 	disorder.c \
-	utils.c \
-	helpers.c \
+	stack_utils.c \
 	bench.c \
 	bench_utils.c \
 	simple.c \

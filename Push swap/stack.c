@@ -25,7 +25,7 @@ t_stack	*stack_push(t_stack *stack, int value)
 	return (node);
 }
 
-void	stack_free(t_stack *stack)
+void	free_stack(t_stack *stack)
 {
 	t_stack	*next;
 

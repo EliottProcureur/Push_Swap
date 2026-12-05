@@ -59,7 +59,7 @@ int	parse_args(int ac, char **av, int start, t_stack **stack)
 	{
 		if (!parse_arg(stack, av[i]))
 		{
-			stack_free(*stack);
+			free_stack(*stack);
 			*stack = NULL;
 			write(2, "Error\n", 6);
 			return (0);

@@ -16,7 +16,7 @@ static void	push_stack(t_stack **a, t_stack **b)
 {
 	t_stack	*node;
 
-	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
+	if (!a)
 		return ;
 	node = *b;
 	*b = node->next;

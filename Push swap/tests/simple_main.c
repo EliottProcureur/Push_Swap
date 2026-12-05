@@ -46,18 +46,6 @@ static void	print_stack(char *label, t_stack *s)
 	fprintf(stderr, "\n");
 }
 
-static void	free_stack(t_stack *s)
-{
-	t_stack	*tmp;
-
-	while (s)
-	{
-		tmp = s->next;
-		free(s);
-		s = tmp;
-	}
-}
-
 int	main(int ac, char **av)
 {
 	t_stack	*a;
