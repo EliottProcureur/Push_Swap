@@ -17,6 +17,8 @@
 # include <stdlib.h>
 # include "libft/libft.h"
 
+# define BENCH_FD 2
+
 typedef struct s_stack
 {
 	int				value;
