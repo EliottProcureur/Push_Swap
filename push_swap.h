@@ -25,17 +25,17 @@ typedef struct s_stack
 
 typedef struct s_bench
 {
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
 	char	*name;
 	char	*complexity;
 	double	disorder;
@@ -54,46 +54,47 @@ typedef enum e_strategy
 }	t_strategy;
 
 // strategy.c
-t_strategy  flag_strategy(char *arg);
-t_strategy  get_strategy(int ac, char **av, int *bench_on);
-void        set_label(t_bench *bench, char *name, char *complexity);
-void        run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
-                t_bench *bench);
+t_strategy	flag_strategy(char *arg);
+t_strategy	get_strategy(int ac, char **av, int *bench_on);
+void		set_label(t_bench *bench, char *name, char *complexity);
+void		run_strategy(t_strategy strategy, t_stack **a, t_stack **b,
+				t_bench *bench);
 
-t_stack	*stack_push(t_stack *stack, int value);
-void	free_stack(t_stack *stack);
-double	compute_disorder(t_stack *a);
-int		parse_args(int ac, char **av, int start, t_stack **stack);
-char	**split_words(const char *str);
-void	free_words(char **words);
-int		parse_number(const char *str, int *value);
+t_stack		*stack_push(t_stack *stack, int value);
+void		free_stack(t_stack *stack);
+double		compute_disorder(t_stack *a);
+int			parse_args(int ac, char **av, int start, t_stack **stack);
+char		**split_words(const char *str);
+void		free_words(char **words);
+int			parse_number(const char *str, int *value);
 
-int		ft_strcmp(const char *s1, const char *s2);
+int			ft_strcmp(const char *s1, const char *s2);
 
-int		stack_size(t_stack *a);
+int			stack_size(t_stack *a);
+int			is_sorted(t_stack *a);
 
-int		bench_total(t_bench *bench);
-void	put_counter_fd(char *label, int value, int fd);
-void	put_percent_fd(double ratio, int fd);
-void	print_bench(t_bench *bench);
+int			bench_total(t_bench *bench);
+void		put_counter_fd(char *label, int value, int fd);
+void		put_percent_fd(double ratio, int fd);
+void		print_bench(t_bench *bench);
 
-void	sa(t_stack **a, t_bench *bench);
-void	sb(t_stack **b, t_bench *bench);
-void	ss(t_stack **a, t_stack **b, t_bench *bench);
-void	pa(t_stack **a, t_stack **b, t_bench *bench);
-void	pb(t_stack **a, t_stack **b, t_bench *bench);
-void	ra(t_stack **a, t_bench *bench);
-void	rb(t_stack **b, t_bench *bench);
-void	rr(t_stack **a, t_stack **b, t_bench *bench);
-void	rra(t_stack **a, t_bench *bench);
-void	rrb(t_stack **b, t_bench *bench);
-void	rrr(t_stack **a, t_stack **b, t_bench *bench);
+void		sa(t_stack **a, t_bench *bench);
+void		sb(t_stack **b, t_bench *bench);
+void		ss(t_stack **a, t_stack **b, t_bench *bench);
+void		pa(t_stack **a, t_stack **b, t_bench *bench);
+void		pb(t_stack **a, t_stack **b, t_bench *bench);
+void		ra(t_stack **a, t_bench *bench);
+void		rb(t_stack **b, t_bench *bench);
+void		rr(t_stack **a, t_stack **b, t_bench *bench);
+void		rra(t_stack **a, t_bench *bench);
+void		rrb(t_stack **b, t_bench *bench);
+void		rrr(t_stack **a, t_stack **b, t_bench *bench);
 
 // simple algo: Selection Sort
-void	simple_sort(t_stack **a, t_stack **b, t_bench *bench);
-void	medium_sort(t_stack **a, t_stack **b, t_bench *bench);
-void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
-void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
+void		simple_sort(t_stack **a, t_stack **b, t_bench *bench);
+void		medium_sort(t_stack **a, t_stack **b, t_bench *bench);
+void		complex_sort(t_stack **a, t_stack **b, t_bench *bench);
+void		adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 
 /*
  * Testing
@@ -101,5 +102,5 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
  * Selection Sort (simple_main.c)
  * Radix sort (complex_main.c)
 */
-void	bubble_sort(t_stack **a);
+void		bubble_sort(t_stack **a);
 #endif

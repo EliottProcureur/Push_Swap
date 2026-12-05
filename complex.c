@@ -14,7 +14,7 @@
 
 static int	rank_of(t_stack *a, int value)
 {
-	int rank;
+	int	rank;
 
 	rank = 0;
 	while (a)
@@ -90,6 +90,8 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	int	bits;
 	int	bit;
 
+	if (is_sorted(*a))
+		return ;
 	size = stack_size(*a);
 	if (!normalize(*a, size))
 		return ;

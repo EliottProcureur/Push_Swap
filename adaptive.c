@@ -30,4 +30,3 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 		complex_sort(a, b, bench);
 	}
 }
-

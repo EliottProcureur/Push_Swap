@@ -12,17 +12,6 @@
 
 #include "push_swap.h"
 
-static int	is_sorted(t_stack *a)
-{
-	while (a && a->next)
-	{
-		if (a->value > a->next->value)
-			return (0);
-		a = a->next;
-	}
-	return (1);
-}
-
 static int	find_min_pos(t_stack *a)
 {
 	int	pos;
@@ -63,6 +52,8 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
 
+	if (is_sorted(*a))
+		return ;
 	while (*a && !is_sorted(*a))
 	{
 		size = stack_size(*a);
