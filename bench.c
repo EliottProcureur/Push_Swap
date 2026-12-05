@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kabaldyg <kabaldyg@student.4BENCH_FDbelgium.be>   +#+  +:+       +#+        */
+/*   By: kabaldyg <kabaldyg@student.42belgium.be>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: BENCH_FD0BENCH_FD6/1BENCH_FD/04 19:45:40 by kabaldyg          #+#    #+#             */
-/*   Updated: BENCH_FD0BENCH_FD6/1BENCH_FD/04 19:45:49 by kabaldyg         ###   ########.fr       */
+/*   Created: 2026/12/05 21:04:15 by kabaldyg          #+#    #+#             */
+/*   Updated: 2026/12/05 21:04:17 by kabaldyg         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
