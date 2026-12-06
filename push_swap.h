@@ -6,7 +6,7 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/03 17:35:03 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:11:26 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,18 @@ typedef struct s_bench
 	char	*complexity;
 	double	disorder;
 }	t_bench;
+
+typedef struct s_medium
+{
+	int		minimum;
+	int		maximum;
+	int		bucket_count;
+	int		bucket_size;
+	int		bucket;
+	int		low;
+	int		high;
+	t_bench	*bench;
+}	t_medium;
 
 typedef enum e_strategy
 {
@@ -96,8 +108,13 @@ void		rrr(t_stack **a, t_stack **b, t_bench *bench);
 // simple algo: Selection Sort
 void		simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		medium_sort(t_stack **a, t_stack **b, t_bench *bench);
+int			find_min(t_stack *stack);
+int			find_max(t_stack *stack);
+int			find_position(t_stack *stack, int value);
 void		complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
+int			integer_sqrt(int value);
+int			stack_has_value_in_range(t_stack *stack, int low, int high);
 
 /*
  * Testing

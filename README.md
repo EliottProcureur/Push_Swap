@@ -1,52 +1,163 @@
-*This project has been created as part of the 42 curriculum by kabaldyg, elprocur.*
-# Push Swap
+*This project has been created as part of the 42 curriculum by elprocur, kabaldyg.*
 
-## Fichiers du projet
+# push_swap
 
-### `push_swap.h`
-Structure `t_stack` et prototypes des opérations, du parsing et des stratégies de tri.
+## Description
 
-### `stack.c`
-Création et libération des nœuds de la pile.
+`push_swap` is a 42 project whose goal is to sort a list of integers using two stacks, named `a` and `b`, and a restricted set of stack operations. The program prints on standard output the sequence of operations needed to sort stack `a` in ascending order while stack `b` is empty.
 
-### `parsing.c`
-Validation globale des arguments, contrôle des doublons et construction des piles.
+This implementation also provides three configurable sorting strategies and an adaptive mode that chooses a strategy according to the initial disorder of the input.
 
-### `parsing_words.c`
-Découpage des arguments contenant plusieurs nombres séparés par des espaces.
+### Algorithms
 
-### `parsing_number.c`
-Conversion des chaînes en entiers avec contrôle des caractères et des dépassements.
+- `simple.c`: selection sort. It repeatedly finds the smallest value in `a`, moves it to the top using the shortest available rotation, and pushes it to `b`. It is then moved back to `a`. Main functions: `simple_sort`, `find_min_pos`, and `bring_top`.
+- `medium.c`: bucket strategy stored in a `t_medium` structure. It divides the actual value range into `floor(sqrt(n))` buckets, pushes each matching range from `a` to `b`, and drains `b` by repeatedly moving its maximum back to `a`. Main functions: `medium_sort`, `init_medium`, `push_bucket`, and `drain_bucket`.
+- `medium_find.c`: provides utility searches used by the bucket strategy: minimum and maximum values, target position, integer square root, and range membership. Main functions: `find_min`, `find_max`, `find_position`, `integer_sqrt`, and `stack_has_value_in_range`.
+- `complex.c`: binary radix sort. It normalizes the values to ranks from `0` to `n - 1`, then processes the ranks bit by bit, sending zero bits to `b` and one bits to the bottom of `a`. Main functions: `complex_sort`, `normalize`, `rank_of`, `max_bits`, and `radix_pass`.
+- `adaptive.c`: computes the input disorder and chooses selection sort below `0.2`, the bucket strategy below `0.5`, or radix sort for higher disorder. Main function: `adaptive_sort`.
+- `strategy.c`: parses strategy flags and dispatches the selected implementation. It provides `flag_strategy`, `get_strategy`, `set_label`, and `run_strategy`.
+- `disorder.c`: measures disorder as the proportion of inverted pairs among all pairs of input values. Main function: `compute_disorder`.
 
-### `swap_operations.c`
-Opérations `sa`, `sb` et `ss`.
+### Stack operations
 
-### `push_operations.c`
-Opérations `pa` et `pb`.
+- `push_operations.c`: implements `pa` and `pb`, which move the top node from one stack to the other.
+- `swap_operations.c`: implements `sa`, `sb`, and `ss`, swapping the first two values of one or both stacks.
+- `rotate_operations.c`: implements `ra`, `rb`, and `rr`, rotating one or both stacks upward.
+- `reverse_operations.c`: implements `rra`, `rrb`, and `rrr`, reverse-rotating one or both stacks downward.
+- `stack.c`: allocates and frees linked-list stack nodes through `stack_push` and `free_stack`.
+- `stack_utils.c`: provides stack size, sorted-state, and string comparison helpers: `stack_size`, `is_sorted`, and `ft_strcmp`.
 
-### `rotate_operations.c`
-Opérations `ra`, `rb` et `rr`.
+### Parsing
 
-### `reverse_operations.c`
-Opérations `rra`, `rrb` et `rrr`.
+- `parsing.c`: validates and inserts command-line arguments, handling both separate arguments and quoted strings, while rejecting duplicates. Main functions: `parse_args`, `parse_arg`, and `has_duplicate`.
+- `parsing_number.c`: converts strings to `int` values and rejects empty, non-numeric, and out-of-range inputs. Main function: `parse_number`.
+- `parsing_words.c`: splits one argument on whitespace and frees the resulting word array. Main functions: `split_words`, `free_words`, and their private helpers.
+- `main.c`: initializes the stacks and benchmark structure, parses the input, computes disorder, runs the strategy, and prints results.
 
-### `disorder_calculator.c`
-Calcule le taux de désordre de la pile entre `0.0` et `1.0`.
+### Benchmarking
 
-### `simple.c`
+- `bench.c`: prints the selected strategy, disorder, total operation count, and per-operation counters to file descriptor `2`.
+- `bench_utils.c`: computes totals and formats counters and percentages. Main functions: `bench_total`, `put_counter_fd`, and `put_percent_fd`.
+- `push_swap.h`: contains shared types, strategy constants, and function prototypes.
 
+## Algorithm justification
 
-### `medium.c`
+### Simple selection sort
 
+The simple strategy scans the remaining stack to find its minimum, rotates it to the top, and pushes it to `b`. This can require up to $O(n)$ work per selected minimum and up to $n$ selections, so its time complexity is $O(n^2)$. It is useful for very small or nearly sorted inputs because its behavior is straightforward and it avoids unnecessary normalization or chunk bookkeeping.
 
-### `complex.c`
+### Window or chunk strategy
 
+The medium strategy identifies the minimum and maximum values, then divides the resulting value range into `bucket_count = floor(sqrt(n))` buckets. It uses `t_medium` to keep the bucket boundaries and configuration, processes buckets from the highest range to the lowest, rotates unrelated values in `a`, and pushes matching values to `b`. Once all buckets have been extracted, `drain_bucket` repeatedly finds and moves the maximum value from `b` back to `a`. The square-root-sized partition provides a practical middle ground between the simple and radix strategies.
 
-### `adaptive.c`
-Choisit automatiquement la stratégie selon la taille de la pile et son taux de désordre.
+### Binary radix sort
 
-## Compilation
+The complex strategy normalizes all values, because radix sorting requires a contiguous rank range, and processes each binary digit. For every bit, values with bit `0` go to `b` and values with bit `1` remain in `a` for that pass. The maximum rank is $n - 1$, so the number of passes is $O(\log n)$; each pass performs $O(n)$ operations. Therefore, the total asymptotic complexity is $O(n\log n)$. It is well suited to highly disordered inputs, although it uses more stack operations than the simple strategy for very small lists.
 
-```sh
-cc -Wall -Wextra -Werror -std=c11 *.c -o push_swap
+### Adaptive selection
+
+The disorder metric counts every reversed pair of values. It is `0` for sorted data and approaches `1` for strongly reversed data. The adaptive strategy uses the simple strategy for disorder below `0.2`, the bucket strategy below `0.5`, and radix sort otherwise. The thresholds limit the use of expensive strategies on small disorder and select a scalable strategy only when the input is sufficiently scrambled.
+
+## Instructions
+
+### Compilation
+
+From the root of the repository, compile the program with:
+
+```bash
+make
 ```
+
+This creates the `push_swap` executable and compiles the bundled `libft` library.
+
+Useful Makefile targets:
+
+```bash
+make clean   # Remove object files
+make fclean  # Remove object files and push_swap
+make re      # Rebuild everything from scratch
+```
+
+### Execution
+
+Pass each integer as a separate argument:
+
+```bash
+./push_swap 3 2 1
+```
+
+You may also pass a quoted string containing several integers:
+
+```bash
+./push_swap "3 2 1"
+```
+
+Select a strategy explicitly:
+
+```bash
+./push_swap --simple 4 3 2 1
+./push_swap --medium 4 3 2 1
+./push_swap --complex 4 3 2 1
+./push_swap --adaptive 4 3 2 1
+```
+
+If no strategy is specified, the program uses adaptive mode. The strategy and benchmark flags may be combined:
+
+```bash
+./push_swap --bench --adaptive "5 1 4 2 3"
+```
+
+### Output
+
+The sorting operations are printed on standard output. For example:
+
+```text
+ra
+pb
+rra
+pa
+```
+
+With `--bench`, statistics are printed on standard error:
+
+```text
+[bench] disorder: 50.00%
+[bench] strategy: Adaptive / O(n log n)
+[bench] total_ops: 12
+```
+
+Invalid input, including duplicates or values outside the `int` range, prints `Error` on standard error and exits with status `1`.
+
+## Usage examples
+
+Test the generated operations with the provided `checker_linux`:
+
+```bash
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
+```
+
+Count the number of operations:
+
+```bash
+ARG="4 67 3 87 23"; ./push_swap $ARG | wc -l
+```
+
+Run in benchmark mode:
+
+```bash
+./push_swap --bench --complex 4 3 2 1
+```
+
+## Resources
+
+### Documentation and references
+
+- [GitHub: 42 push_swap subject](https://github.com/42Docs/42Docs) — general 42 project documentation and reference material.
+- [42 push_swap subject](https://cdn.intra.42.fr/pdf/pdf/32/en.subject.pdf) — the official project requirements, available to 42 users.
+- [Radix sort — GeeksforGeeks](https://www.geeksforgeeks.org/radix-sort/) — explanation of digit-by-digit sorting.
+- [Selection sort — GeeksforGeeks](https://www.geeksforgeeks.org/selection-sort/) — explanation of minimum-selection sorting.
+- [C linked lists — Learn C](https://www.learn-c.org/en/Linked_lists) — linked-list concepts used for stack storage.
+
+### AI usage
+
+AI assistance was used to draft and organize this README and to review the repository's implementation for accurate file and function descriptions. It was not used to generate or modify the C source code, and all algorithm choices, implementation decisions, and project behavior were determined and implemented by the project authors.

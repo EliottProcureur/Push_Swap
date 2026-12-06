@@ -24,6 +24,7 @@ SRCS = main.c \
 	strategy.c \
 	simple.c \
 	medium.c \
+	medium_find.c \
 	complex.c \
 	adaptive.c
 

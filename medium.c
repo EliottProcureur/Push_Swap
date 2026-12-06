@@ -3,106 +3,90 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kabaldyg <kabaldyg@student.42belgium.be>   +#+  +:+       +#+        */
+/*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:11:48 by kabaldyg          #+#    #+#             */
-/*   Updated: 2026/12/05 19:34:20 by kabaldyg         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:10:23 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	window_offset(int size)
+static void	push_bucket(t_stack **a, t_stack **b, t_medium *medium)
 {
-	int	root;
-	int	offset;
+	int	checked;
+	int	size;
 
-	root = 0;
-	while ((root + 1) * (root + 1) <= size)
-		root++;
-	offset = root * 3 / 2;
-	if (offset < 1)
-		offset = 1;
-	return (offset);
-}
-
-static void	push_to_b(t_stack **a, t_stack **b, int offset, t_bench *bench)
-{
-	int	pushed;
-
-	pushed = 0;
-	while (*a)
+	size = stack_size(*a);
+	checked = 0;
+	while (stack_has_value_in_range(*a, medium->low, medium->high)
+		&& checked < size)
 	{
-		if ((*a)->value <= pushed)
+		if ((*a)->value >= medium->low && (*a)->value <= medium->high)
 		{
-			pb(a, b, bench);
-			rb(b, bench);
-			pushed++;
-		}
-		else if ((*a)->value <= pushed + offset)
-		{
-			pb(a, b, bench);
-			pushed++;
+			pb(a, b, medium->bench);
+			checked = 0;
 		}
 		else
-			ra(a, bench);
-	}
-}
-
-static int	find_max_pos(t_stack *a)
-{
-	int	pos;
-	int	max_pos;
-	int	max;
-
-	pos = 0;
-	max_pos = 0;
-	max = a->value;
-	while (a)
-	{
-		if (a->value > max)
 		{
-			max = a->value;
-			max_pos = pos;
+			ra(a, medium->bench);
+			checked++;
 		}
-		a = a->next;
-		pos++;
 	}
-	return (max_pos);
 }
 
-static void	pull_back(t_stack **a, t_stack **b, t_bench *bench)
+static void	drain_bucket(t_stack **a, t_stack **b, t_bench *bench)
 {
+	int	maximum;
+	int	position;
 	int	size;
-	int	pos;
 
 	while (*b)
 	{
+		maximum = find_max(*b);
+		position = find_position(*b, maximum);
 		size = stack_size(*b);
-		pos = find_max_pos(*b);
-		while (pos > 0 && pos <= size / 2)
+		if (position <= size / 2)
+			while (position-- > 0)
+				rb(b, bench);
+		else
 		{
-			rb(b, bench);
-			pos--;
-		}
-		while (pos > size / 2 && pos < size)
-		{
-			rrb(b, bench);
-			pos++;
+			position = size - position;
+			while (position-- > 0)
+				rrb(b, bench);
 		}
 		pa(a, b, bench);
 	}
 }
 
+static void	init_medium(t_stack *a, t_medium *medium, t_bench *bench)
+{
+	medium->minimum = find_min(a);
+	medium->maximum = find_max(a);
+	medium->bucket_count = integer_sqrt(stack_size(a));
+	if (medium->bucket_count < 1)
+		medium->bucket_count = 1;
+	medium->bucket_size = (medium->maximum - medium->minimum)
+		/ medium->bucket_count + 1;
+	medium->bucket = medium->bucket_count - 1;
+	medium->bench = bench;
+}
+
 void	medium_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int	size;
+	t_medium	medium;
 
 	if (is_sorted(*a))
 		return ;
-	size = stack_size(*a);
-	if (!normalize(*a, size))
-		return ;
-	push_to_b(a, b, window_offset(size), bench);
-	pull_back(a, b, bench);
+	init_medium(*a, &medium, bench);
+	while (medium.bucket >= 0)
+	{
+		medium.low = medium.minimum + medium.bucket * medium.bucket_size;
+		medium.high = medium.low + medium.bucket_size - 1;
+		if (medium.bucket == medium.bucket_count - 1)
+			medium.high = medium.maximum;
+		push_bucket(a, b, &medium);
+		medium.bucket--;
+	}
+	drain_bucket(a, b, bench);
 }
