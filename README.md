@@ -40,6 +40,95 @@ This implementation also provides three configurable sorting strategies and an a
 - `bench_utils.c`: computes totals and formats counters and percentages. Main functions: `bench_total`, `put_counter_fd`, and `put_percent_fd`.
 - `push_swap.h`: contains shared types, strategy constants, and function prototypes.
 
+## Workflow
+
+The diagrams below are written in [Mermaid](https://mermaid.js.org/) and render directly on GitHub, GitLab, and in the VS Code Markdown preview.
+
+### 1. Program flow (`main.c`)
+
+```mermaid
+flowchart TD
+    A(["./push_swap args"]) --> B{"ac == 1 ?"}
+    B -- yes --> Z0(["exit 0<br/>no output"])
+    B -- no --> C["get_strategy<br/>scan flags: --simple --medium<br/>--complex --adaptive --bench"]
+    C --> D{"unknown flag or<br/>two different strategies?"}
+    D -- yes --> ERR(["stderr: Error<br/>exit 1"])
+    D -- no --> F["parse_args<br/>args read last to first, flags skipped"]
+    F --> G["per argument:<br/>split_words → parse_number<br/>→ has_duplicate → stack_push"]
+    G --> H{"not an int, overflow<br/>or duplicate?"}
+    H -- yes --> FR["free_stack"] --> ERR
+    H -- no --> I{"stack a empty?"}
+    I -- yes --> Z1(["exit 0"])
+    I -- no --> J["compute_disorder(a)<br/>stored in bench.disorder<br/>before any move"]
+    J --> K["run_strategy<br/>see diagram 2"]
+    K --> L{"--bench ?"}
+    L -- yes --> M["print_bench → stderr"]
+    L -- no --> N
+    M --> N["free_stack a and b"]
+    N --> O(["exit 0"])
+```
+
+### 2. Strategy selection (`strategy.c` / `adaptive.c`)
+
+```mermaid
+flowchart TD
+    RS{"run_strategy"}
+    RS -- "--simple" --> S["label: Simple, O(n^2)<br/>simple_sort"]
+    RS -- "--medium" --> M["label: Medium, O(n√n)<br/>medium_sort"]
+    RS -- "--complex" --> C["label: Complex, O(n log n)<br/>complex_sort"]
+    RS -- "--adaptive or no flag" --> AD{"bench.disorder"}
+    AD -- "below 0.2" --> S2["label: Adaptive, O(n^2)<br/>simple_sort"]
+    AD -- "0.2 to below 0.5" --> M2["label: Adaptive, O(n√n)<br/>medium_sort"]
+    AD -- "0.5 and above" --> C2["label: Adaptive, O(n log n)<br/>complex_sort"]
+```
+
+### 3. Inside each algorithm
+
+```mermaid
+flowchart TD
+    subgraph SIMPLE["simple_sort: selection sort"]
+        s1{"is_sorted(a)?"} -- yes --> sEnd(["return"])
+        s1 -- no --> s2["find_min_pos(a)"]
+        s2 --> s3["bring_top<br/>ra or rra, shortest way"]
+        s3 --> s4["pb"]
+        s4 --> s5{"a empty or sorted?"}
+        s5 -- no --> s2
+        s5 -- yes --> s6["pa until b is empty"]
+    end
+
+    subgraph MEDIUM["medium_sort: √n buckets"]
+        m1{"is_sorted(a)?"} -- yes --> mEnd(["return"])
+        m1 -- no --> m2["init_medium<br/>min, max, bucket_count = √n<br/>bucket_size = range / count + 1"]
+        m2 --> m3["bucket = highest → lowest<br/>compute low / high"]
+        m3 --> m4["push_bucket<br/>ra until value in range, then pb<br/>repeat while range still in a"]
+        m4 --> m5{"more buckets?"}
+        m5 -- yes --> m3
+        m5 -- no --> m6["drain_bucket<br/>find_max(b), rb or rrb<br/>shortest way, pa<br/>until b is empty"]
+    end
+
+    subgraph COMPLEX["complex_sort: binary radix sort"]
+        c1{"is_sorted(a)?"} -- yes --> cEnd(["return"])
+        c1 -- no --> c2["normalize<br/>values → ranks 0..n-1"]
+        c2 --> c3["bits = max_bits(n)"]
+        c3 --> c4["radix_pass for bit 0 .. bits-1<br/>n times: bit is 1 → ra, else pb"]
+        c4 --> c5["pa until b is empty"]
+        c5 --> c6{"more bits?"}
+        c6 -- yes --> c4
+        c6 -- no --> cDone(["sorted"])
+    end
+```
+
+### 4. Operation layer (`*_operations.c` and bench)
+
+```mermaid
+flowchart LR
+    ALGO["sorting algorithm"] --> OP["pa pb ra rb rra rrb<br/>sa sb ss rr rrr"]
+    OP --> ST["update linked lists a / b"]
+    OP --> CNT["bench counter ++"]
+    OP --> OUT["op name + newline<br/>stdout, fd 1"]
+    CNT --> BENCH["print_bench<br/>stderr, fd 2<br/>only with --bench"]
+```
+
 ## Algorithm justification
 
 ### Simple selection sort
