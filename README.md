@@ -181,7 +181,7 @@ You may also pass a quoted string containing several integers:
 ./push_swap "3 2 1"
 ```
 
-Select a strategy explicitly:
+Select a sorting strategy explicitly:
 
 ```bash
 ./push_swap --simple 4 3 2 1
@@ -190,32 +190,70 @@ Select a strategy explicitly:
 ./push_swap --adaptive 4 3 2 1
 ```
 
-If no strategy is specified, the program uses adaptive mode. The strategy and benchmark flags may be combined:
+If no strategy is specified, the program uses adaptive mode by default:
 
 ```bash
-./push_swap --bench --adaptive "5 1 4 2 3"
+./push_swap 4 3 2 1
+# Equivalent to:
+./push_swap --adaptive 4 3 2 1
+```
+
+The `--bench` flag enables ==benchmark mode== and can be combined with any strategy:
+
+```bash
+./push_swap --bench --adaptive 5 1 4 2 3
+./push_swap --bench --complex 4 3 2 1
 ```
 
 ### Output
 
-The sorting operations are printed on standard output. For example:
+**Standard output (`stdout`, file descriptor 1)**
+
+The sorting operations are printed to the ==standard output==:
+
+```bash
+./push_swap 4 3 2 1
+```
+You can redirect them to a file using `>` (equivalent to `1>`):
+
+```bash
+./push_swap 4 3 2 1 > op.txt
+```
+**Benchmark mode (`--bench`)**
+
+When benchmark mode is enabled, the program produces two independent outputs:
+
+- **Standard output (`stdout`, fd 1):** the sorting instructions.
+- **Standard error (`stderr`, fd 2):** benchmark metrics, including the initial disorder, selected strategy, total operation count, and individual operation counters.
+
+Without redirection, both streams are displayed in the terminal. To keep them separate, redirect each stream to its own file:
+
+```bash
+./push_swap --bench 4 3 2 1 >op.txt 2> bench.txt
+```
+This creates two files:
+
+- `op.txt` contains only the sorting instructions.
+- `bench.txt` contains only the benchmark metrics.
+
+You can inspect either file independently:
+
+```bash
+cat op.txt
+cat bench.txt
+```
+The benchmark report looks like this:
 
 ```text
-ra
-pb
-rra
-pa
+[bench] disorder:  100.00%
+[bench] strategy:  Adaptive / O(n log n)
+[bench] total_ops:  12
+[bench] sa:  0  sb:  0  ss:  0  pa:  4  pb:  4
+[bench] ra:  4  rb:  0  rr:  0  rra:  0  rrb:  0  rrr:  0
 ```
+**Note:** Shell redirection allows both streams to be captured independently without modifying the program. This is especially useful when piping the sorting instructions into `checker_linux` while keeping the benchmark report separate.
 
-With `--bench`, statistics are printed on standard error:
-
-```text
-[bench] disorder: 50.00%
-[bench] strategy: Adaptive / O(n log n)
-[bench] total_ops: 12
-```
-
-Invalid input, including duplicates or values outside the `int` range, prints `Error` on standard error and exits with status `1`.
+Invalid input, including duplicates or values outside the `int` range, prints `Error\n` to standard error and exits with status `1`. 
 
 ## Usage examples
 
@@ -225,17 +263,19 @@ Test the generated operations with the provided `checker_linux`:
 ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
 ```
 
-Count the number of operations:
+Count the number of generated operations:
 
 ```bash
 ARG="4 67 3 87 23"; ./push_swap $ARG | wc -l
 ```
 
-Run in benchmark mode:
+Run the benchmark mode while checking the sorting result:
 
 ```bash
-./push_swap --bench --complex 4 3 2 1
+ARG="4 67 3 87 23"; ./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
 ```
+
+This sends the operations to `checker_linux` through the pipe while saving the benchmark report to `bench.txt`.
 
 ## Resources
 
