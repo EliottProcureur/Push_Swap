@@ -198,7 +198,7 @@ If no strategy is specified, the program uses adaptive mode by default:
 ./push_swap --adaptive 4 3 2 1
 ```
 
-The `--bench` flag enables ==benchmark mode== and can be combined with any strategy:
+The `--bench` flag enables **benchmark mode** and can be combined with any strategy:
 
 ```bash
 ./push_swap --bench --adaptive 5 1 4 2 3
@@ -209,7 +209,7 @@ The `--bench` flag enables ==benchmark mode== and can be combined with any strat
 
 **Standard output (`stdout`, file descriptor 1)**
 
-The sorting operations are printed to the ==standard output==:
+The sorting operations are printed to the **standard output**:
 
 ```bash
 ./push_swap 4 3 2 1
