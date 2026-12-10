@@ -6,7 +6,7 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 19:11:48 by kabaldyg          #+#    #+#             */
-/*   Updated: 2026/12/06 17:10:23 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:39:02 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,10 +66,34 @@ static void	init_medium(t_stack *a, t_medium *medium, t_bench *bench)
 	medium->bucket_count = integer_sqrt(stack_size(a));
 	if (medium->bucket_count < 1)
 		medium->bucket_count = 1;
-	medium->bucket_size = (medium->maximum - medium->minimum)
-		/ medium->bucket_count + 1;
+	medium->bucket_size = 1;
 	medium->bucket = medium->bucket_count - 1;
 	medium->bench = bench;
+}
+
+static void	set_medium_bounds(t_medium *medium)
+{
+	long long	span;
+	long long	size;
+	long long	low;
+	long long	high;
+
+	span = (long long)medium->maximum - medium->minimum;
+	size = span / medium->bucket_count;
+	if (span % medium->bucket_count)
+		size++;
+	low = (long long)medium->minimum + medium->bucket * size;
+	if (low < medium->minimum)
+		low = medium->minimum;
+	if (low > medium->maximum)
+		low = medium->maximum;
+	high = low + size - 1;
+	if (high < medium->minimum)
+		high = medium->minimum;
+	if (high > medium->maximum)
+		high = medium->maximum;
+	medium->low = (int)low;
+	medium->high = (int)high;
 }
 
 void	medium_sort(t_stack **a, t_stack **b, t_bench *bench)
@@ -81,8 +105,7 @@ void	medium_sort(t_stack **a, t_stack **b, t_bench *bench)
 	init_medium(*a, &medium, bench);
 	while (medium.bucket >= 0)
 	{
-		medium.low = medium.minimum + medium.bucket * medium.bucket_size;
-		medium.high = medium.low + medium.bucket_size - 1;
+		set_medium_bounds(&medium);
 		if (medium.bucket == medium.bucket_count - 1)
 			medium.high = medium.maximum;
 		push_bucket(a, b, &medium);
