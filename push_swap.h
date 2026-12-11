@@ -6,7 +6,7 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 00:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/06 17:11:26 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:56:59 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,7 +105,7 @@ void		rra(t_stack **a, t_bench *bench);
 void		rrb(t_stack **b, t_bench *bench);
 void		rrr(t_stack **a, t_stack **b, t_bench *bench);
 
-// simple algo: Selection Sort
+// simple algo: Insertion Sort
 void		simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void		medium_sort(t_stack **a, t_stack **b, t_bench *bench);
 int			find_min(t_stack *stack);

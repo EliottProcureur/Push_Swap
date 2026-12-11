@@ -6,7 +6,7 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:00:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/04 09:17:27 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/11 13:00:08 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,32 +34,60 @@ static int	find_min_pos(t_stack *a)
 	return (min_pos);
 }
 
+static int	find_insert_pos(t_stack *a, int value)
+{
+	int	pos;
+	t_stack	*current;
+
+	pos = 0;
+	current = a;
+	while (pos < stack_size(a))
+	{
+		if (current->value > value)
+			return (pos);
+		current = current->next;
+		pos++;
+	}
+	return (pos);
+}
+
 static void	bring_top(t_stack **a, int pos, int size, t_bench *bench)
 {
-	while (pos > 0 && pos <= size / 2)
+	if (pos <= size / 2)
 	{
-		ra(a, bench);
-		pos--;
+		while (pos > 0)
+		{
+			ra(a, bench);
+			pos--;
+		}
 	}
-	while (pos > size / 2 && pos < size)
+	else
 	{
-		rra(a, bench);
-		pos++;
+		pos = size - pos;
+		while (pos > 0)
+		{
+			rra(a, bench);
+			pos--;
+		}
 	}
 }
 
 void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	size;
+	int	pos;
 
 	if (is_sorted(*a))
 		return ;
-	while (*a && !is_sorted(*a))
+	while (stack_size(*a) > 1)
+		pb(a, b, bench);
+	while (*b)
 	{
+		pos = find_insert_pos(*a, (*b)->value);
+		size = stack_size(*a);
+		bring_top(a, pos, size, bench);
+		pa(a, b, bench);
 		size = stack_size(*a);
 		bring_top(a, find_min_pos(*a), size, bench);
-		pb(a, b, bench);
 	}
-	while (*b)
-		pa(a, b, bench);
 }

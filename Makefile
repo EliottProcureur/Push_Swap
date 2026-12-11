@@ -51,4 +51,14 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re 100 500
+
+100:
+	@shuf -i 0-9999 -n 100 > args.txt
+	@echo "Push_swap benchmark: 100 random values"
+	@./push_swap $$(cat args.txt) | wc -l
+
+500:
+	@shuf -i 0-9999 -n 500 > args.txt
+	@echo "Push_swap benchmark: 500 random values"
+	@./push_swap $$(cat args.txt) | wc -l

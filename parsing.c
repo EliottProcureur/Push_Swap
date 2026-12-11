@@ -6,7 +6,7 @@
 /*   By: elprocur <elprocur@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:00 by elprocur          #+#    #+#             */
-/*   Updated: 2026/12/04 08:51:54 by elprocur         ###   ########.fr       */
+/*   Updated: 2026/12/11 12:21:57 by elprocur         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,11 @@ static int	parse_arg(t_stack **stack, const char *arg)
 	count = 0;
 	while (words[count])
 		count++;
+	if (count == 0)
+	{
+		free_words(words);
+		return (0);
+	}
 	while (count > 0)
 	{
 		count--;
